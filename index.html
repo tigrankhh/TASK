@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Landing | Clean Refactored Version</title>
+    
+    <style>
+        :root {
+            /* Colors */
+            --clr-primary: #6366f1;
+            --clr-primary-hover: #4f46e5;
+            --clr-bg: #ffffff;
+            --clr-bg-alt: #f8fafc;
+            --clr-text: #1e293b;
+            --clr-text-muted: #64748b;
+            --clr-border: #e2e8f0;
+
+            /* Spacing Scale */
+            --sp-sm: 0.5rem;
+            --sp-md: 1rem;
+            --sp-lg: 2rem;
+            --sp-xl: 4rem;
+
+            /* Design Tokens */
+            --radius: 8px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --transition: all 0.2s ease;
+        }
+
+        /* --- Base & Reset --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--clr-text);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 0;
+            background: var(--clr-primary);
+            color: white;
+            padding: var(--sp-md);
+            z-index: 100;
+        }
+        .skip-link:focus { top: 0; }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--sp-md);
+        }
+
+        section { padding: var(--sp-xl) 0; }
+
+        /* --- Components --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn--primary {
+            background: var(--clr-primary);
+            color: white;
+        }
+
+        .btn--primary:hover { background: var(--clr-primary-hover); }
+
+        .card {
+            background: white;
+            padding: var(--sp-lg);
+            border-radius: var(--radius);
+            border: 1px solid var(--clr-border);
+            box-shadow: var(--shadow);
+        }
+
+        /* --- Specific Sections --- */
+        .hero { text-align: center; background: var(--clr-bg-alt); }
+        .hero__title { font-size: 3rem; margin-bottom: var(--sp-md); }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--sp-lg);
+        }
+
+        .faq__item {
+            margin-bottom: var(--sp-md);
+            border-bottom: 1px solid var(--clr-border);
+        }
+
+        .faq__summary {
+            padding: var(--sp-md) 0;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero__title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="container">
+        <nav aria-label="Main Navigation" style="display: flex; justify-content: space-between; padding: var(--sp-md) 0;">
+            <div class="logo"><strong>SaaS</strong>Logo</div>
+            <ul style="display: flex; gap: var(--sp-md); list-style: none;">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero__title">Build Faster with Clean Code</h1>
+                <p style="color: var(--clr-text-muted); margin-bottom: var(--sp-lg);">Stop fighting messy AI-generated templates. Use production-ready blocks.</p>
+                <button class="btn btn--primary" id="cta-button">Get Started Free</button>
+            </div>
+        </section>
+
+        <section id="features" class="container">
+            <h2 style="text-align: center; margin-bottom: var(--sp-xl);">Why choose us?</h2>
+            <div class="features-grid">
+                <article class="card">
+                    <h3>Semantic HTML</h3>
+                    <p>Better SEO and accessibility out of the box.</p>
+                </article>
+                <article class="card">
+                    <h3>BEM Styling</h3>
+                    <p>Clean, maintainable CSS architecture.</p>
+                </article>
+                <article class="card">
+                    <h3>Responsive</h3>
+                    <p>Works on every device, from mobile to ultra-wide.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="faq" class="container" style="max-width: 800px;">
+            <h2 style="text-align: center; margin-bottom: var(--sp-lg);">Frequently Asked Questions</h2>
+            <details class="faq__item">
+                <summary class="faq__summary">Is this code production ready?</summary>
+                <p style="padding-bottom: var(--sp-md);">Yes, it follows modern web standards and accessibility guidelines.</p>
+            </details>
+            <details class="faq__item">
+                <summary class="faq__summary">How do I change the theme?</summary>
+                <p style="padding-bottom: var(--sp-md);">Simply update the CSS variables in the :root selector.</p>
+            </details>
+        </section>
+    </main>
+
+    <footer style="background: var(--clr-bg-alt); padding: var(--sp-lg) 0; text-align: center;">
+        <p>&copy; 2026 SaaS Corp. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctaBtn = document.getElementById('cta-button');
+            
+            // Example of event listener instead of onclick
+            ctaBtn.addEventListener('click', () => {
+                console.log('CTA Clicked - Navigating to signup...');
+                // Trigger modal or navigation
+            });
+
+            // Smooth scroll for anchors
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
